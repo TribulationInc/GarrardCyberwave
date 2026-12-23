@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Garrard SHA-KA / Cyberwave Launcher</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="desktop" class="desktop" aria-label="Music launcher Garrard SHA-KA">
+  <section id="stage" class="stage">
+    <div id="turntable" class="turntable" aria-label="Giradischi Garrard">
+      <img id="artwork" class="artwork" src="/artwork/garrard-cutout.png" draggable="false" alt="Giradischi Garrard vintage">
+      <div id="platter" class="platter" role="region" aria-label="Display ovale del disco">
+        <div class="disk-texture" aria-hidden="true"></div>
+        <canvas id="milkdrop" width="512" height="512" aria-hidden="true"></canvas>
+        <canvas id="visual" width="600" height="300" aria-hidden="true"></canvas>
+        <section id="onair" class="onair" aria-label="Riproduzione" hidden>
+          <div class="onair-top"><span class="frequency">33⅓ RPM / CYBERWAVE</span><span id="onair-count">QUEUE 00</span></div>
+          <div class="onair-track" id="onair-title">NO TUNE</div>
+          <div class="onair-artist" id="onair-artist">READY TO PLAY</div>
+          <div class="onair-bottom"><span id="elapsed">00:00</span><div id="progress" class="progress"><span id="progress-fill"></span></div><span id="duration">00:00</span></div>
+          <div class="onair-actions"><span>CLICK / FIND TUNE</span><span>SPACE / PAUSE</span></div>
+        </section>
+        <section id="launcher" class="launcher" aria-label="Launcher musicale">
+          <div class="launcher-header">
+            <span class="brand-led">SHA·KA / FIND</span>
+            <div class="window-actions"><button id="minimize" title="Minimizza" aria-label="Minimizza">−</button><button id="close" title="Chiudi" aria-label="Chiudi">×</button></div>
+          </div>
+          <div class="search-row">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="text" id="search" autocomplete="off" spellcheck="false" aria-label="Cerca titolo artista album label" aria-controls="search-results" placeholder="search artist / tune / album / label" />
+            <button id="clear-search" title="Cancella ricerca" aria-label="Cancella ricerca">×</button>
+          </div>
+          <div class="library-status"><span id="library-status">NO LIBRARY · SELECT FOLDER</span><span id="match-count">0 RESULTS</span></div>
+          <div id="search-results" class="results" role="listbox" aria-label="Risultati della ricerca"></div>
+          <div id="empty-state" class="empty-state" hidden><span>NO MATCH</span><small>Prova titolo, artista, album o label</small></div>
+          <div class="launcher-footer">
+            <button id="choose-folder" title="Seleziona cartella musicale">+ FOLDER</button>
+            <button id="rescan" title="Aggiorna l'indice della cartella" aria-label="Reindicizza libreria">↻</button>
+            <button id="queue-switch" title="Visualizza la coda">QUEUE <span id="queue-count">00</span></button>
+            <span class="keyhint">↵ PLAY · ↓ + SPACE ADD</span>
+          </div>
+        </section>
+        <section id="queue-view" class="queue-view" hidden aria-label="Coda di riproduzione">
+          <div class="queue-head"><button id="back-search">‹ SEARCH</button><span>PLAY QUEUE / <span id="queue-total">00</span></span><button id="clear-queue">CLEAR</button></div>
+          <div id="queue-list" class="queue-list" role="listbox" aria-label="Brani in coda"></div>
+          <div class="queue-bottom"><span>↑↓ SELECT · ENTER PLAY</span><button id="queue-back">BACK</button></div>
+        </section>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div class="rim" aria-hidden="true"></div>
+      </div>
+      <img class="spindle-overlay" src="/artwork/garrard-cutout_spindle.png" draggable="false" alt="" aria-hidden="true">
+      <button id="knob-search" class="hotspot knob-search" title="Apri launcher (Ctrl+K)" aria-label="Apri ricerca"></button>
+      <button id="knob-play" class="hotspot knob-play" title="Click: play/pausa · rotella: volume" aria-label="Play o pausa"></button>
+      <button id="knob-next" class="hotspot knob-next" title="Traccia successiva" aria-label="Traccia successiva"></button>
+      <button id="knob-visual" class="hotspot knob-visual" title="Cambia visual" aria-label="Cambia visual"></button>
+      <button id="resize-widget" class="hotspot resize-handle" title="Trascina per ridimensionare il widget" aria-label="Ridimensiona il widget"></button>
+    </div>
+  </section>
+</main>
+<input id="folder-input" type="file" webkitdirectory multiple hidden>
+<input id="file-input" type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.opus" multiple hidden>
+<audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+<script src="/search.js"></script>
+<script src="/app.js" defer></script>
+<script type="module" src="/src/desktop.js"></script>
+</body>
+</html>
